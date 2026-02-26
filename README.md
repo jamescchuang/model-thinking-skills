@@ -1,148 +1,161 @@
 # Model Thinking Skills
 
-A mental models toolkit that equips Claude with **253 thinking frameworks** across 10 knowledge domains. Compatible with **Claude Code (CLI & Web)** and **Claude.ai (Web & App)**.
+把 **253 個思維模型**裝進你的 Claude 助手，涵蓋 10 大知識領域。支援 **Claude Code（CLI 與 Web）** 及 **Claude.ai Projects（Web 與 App）**。
 
-> **Original source**: Forked from [kcchien/model-thinking](https://github.com/kcchien/model-thinking). This repository extends the original with Claude.ai web/app compatibility, a SessionStart hook for Claude Code on the web, and project-level instructions.
-
----
-
-## Features
-
-- **253 mental models** organized into 10 domains — decisions, systems, statistics, strategy, psychology, networks, algorithms, risk, learning, and economics
-- **Three auto-selected response modes** — Guided (diagnostic questions for ambiguous problems), Direct (structured multi-model analysis), and Teaching (learn a specific model with examples)
-- **Cross-domain synthesis** — applies 2-3 models from different domains to triangulate on a single problem; agreement means confidence, disagreement means hidden complexity
-- **Progressive disclosure** — only loads the reference files relevant to the current problem, keeping the context window clean
-- **Multi-platform support** — works in Claude Code CLI, Claude Code on the web, and Claude.ai Projects (web/mobile app)
+> **原始來源**：Fork 自 [kcchien/model-thinking](https://github.com/kcchien/model-thinking)。本倉庫在原版基礎上新增了 Claude.ai Web/App 相容性、Claude Code Web 的 SessionStart hook，以及 Project 層級指令檔案。
 
 ---
 
-## Installation
+## 本倉庫的新功能
 
-### Option 1: Claude Code (CLI or Web)
+原版 `kcchien/model-thinking` 僅支援 Claude Code CLI 安裝（`npx skills add`）。本倉庫新增以下內容，讓你在 **Claude.ai Projects（Web / App）** 上也能使用完整功能：
+
+| 新增檔案 | 用途 |
+|---------|------|
+| [`claude-project-instructions.md`](claude-project-instructions.md) | 給 Claude.ai Projects 使用的獨立指令，直接貼到 Project 的自訂指令欄位即可 |
+| [`.claude/CLAUDE.md`](.claude/CLAUDE.md) | Claude Code（CLI 與 Web）的專案層級說明 |
+| [`.claude/hooks/session-start.sh`](.claude/hooks/session-start.sh) | Claude Code Web 的 SessionStart hook，啟動時自動驗證所有參考檔案是否存在 |
+| [`.claude/settings.json`](.claude/settings.json) | 註冊 SessionStart hook |
+
+---
+
+## 功能特色
+
+- **253 個思維模型**，分佈在 10 大領域 — 決策、系統、統計、策略、心理、網路、演算法、風險、學習、經濟
+- **三種自動適配的回應模式** — 引導模式（對模糊問題提出診斷問題）、直接模式（結構化多模型分析）、教學模式（用實例學習特定模型）
+- **跨領域交叉驗證** — 同時套用 2-3 個來自不同領域的模型；模型一致 = 高信心，模型分歧 = 值得深挖的複雜性
+- **漸進式揭露** — 只載入與當前問題相關的參考檔案，不浪費上下文視窗
+- **多平台支援** — Claude Code CLI、Claude Code Web、Claude.ai Projects（Web / App）皆可使用
+
+---
+
+## 安裝方式
+
+### 方式一：Claude Code（CLI 或 Web）
 
 ```bash
 npx skills add kcchien/model-thinking
 ```
 
-The skill activates automatically when you ask Claude to analyze problems, make decisions, or learn about mental models.
+安裝完成。當你請 Claude 分析問題、做決策或學習思維模型時，技能會自動啟用。
 
-### Option 2: Claude.ai Projects (Web / Mobile App)
+### 方式二：Claude.ai Projects（Web / App）
 
-1. Create a new **Project** at [claude.ai](https://claude.ai) → "Projects" → "New Project"
-2. Upload all `.md` files from the [`references/`](references/) folder to the project
-3. Copy the instructions block from [`claude-project-instructions.md`](claude-project-instructions.md) and paste it into the project's **Custom Instructions** field
-4. Start chatting — describe your problem and Claude will apply the mental models workflow
-
----
-
-## Usage
-
-Talk to Claude naturally. No special syntax needed.
-
-| You say | What happens |
-|---------|-------------|
-| *"Company A offers $150K but requires relocation; B offers $120K remote. How to decide?"* | Cross-analyzes with Reversibility, Opportunity Cost, and 10/10/10 Rule |
-| *"Our support tickets double every quarter — hiring more agents isn't helping"* | Diagnoses with system archetypes (Shifting the Burden + Limits to Growth) |
-| *"Should we be first to enter the Vietnam semiconductor water market?"* | Triangulates First Mover Advantage, Network Effects, and Fat Tail Risk |
-| *"Teach me second-order thinking using product pricing"* | Teaching mode: concept → worked example → common pitfalls → practice prompt |
-| *"Run a Pre-Mortem on our Q3 product launch"* | Applies Pre-Mortem: "It failed — why?" risk inventory |
-| *"Team has 5 opinions on tech stack — how to converge?"* | Guided mode: clarifies reversibility, then applies Weighted Decision Matrix + Six Thinking Hats |
-
-Bilingual triggers are supported (English and Chinese).
-
-### Response Modes
-
-| Mode | When it activates | What you get |
-|------|-------------------|-------------|
-| **Guided** | Problem is ambiguous or complex | 2-3 diagnostic questions → model recommendations → structured analysis |
-| **Direct** | Problem is clear or a specific model is requested | Immediate 2-3 model application with cross-validation |
-| **Teaching** | You want to learn a model | One-liner → concrete example → common pitfall → practice prompt |
-
-You don't need to know which model applies — describe the problem and Claude selects automatically.
+1. 在 [claude.ai](https://claude.ai) 建立新的 **Project** → 點選「Projects」→「New Project」
+2. 將 [`references/`](references/) 資料夾中的所有 `.md` 檔案上傳到 Project
+3. 複製 [`claude-project-instructions.md`](claude-project-instructions.md) 中的指令區塊，貼到 Project 的**自訂指令（Custom Instructions）**欄位
+4. 開始對話 — 直接描述你的問題，Claude 會自動啟用思維模型工作流程
 
 ---
 
-## Ten Knowledge Domains
+## 使用方式
 
-Each domain is a separate reference file, loaded on demand.
+用自然語言跟 Claude 對話即可，不需要特殊語法。
 
-| Domain | Models | Topics |
-|--------|--------|--------|
-| **Decisions** | 25 | Inversion, Second-Order Thinking, Pre-Mortem, Six Thinking Hats, WRAP Framework |
-| **Systems** | 24 | Stocks & Flows, Feedback Loops, Leverage Points, Limits to Growth, Path Dependence |
-| **Statistics** | 25 | Bayes' Theorem, Base Rates, Regression to Mean, Survivorship Bias, Simpson's Paradox |
-| **Strategy** | 26 | Nash Equilibrium, Prisoner's Dilemma, BATNA, Moats, Blue Ocean Strategy |
-| **Psychology** | 27 | Confirmation Bias, Loss Aversion, Dunning-Kruger, Social Proof, Framing Effects |
-| **Networks** | 25 | Network Effects, Metcalfe's Law, Weak Ties, Tipping Points, Two-Sided Markets |
-| **Algorithms** | 25 | Explore/Exploit, Optimal Stopping, Simulated Annealing, Greedy, Caching |
-| **Risk** | 25 | Fat Tails, Antifragile, Margin of Safety, Barbell Strategy, Black Swans |
-| **Learning** | 25 | Spaced Repetition, Deliberate Practice, Feynman Technique, Chunking, Zone of Proximal Development |
-| **Economics** | 26 | Opportunity Cost, Supply & Demand, Comparative Advantage, Incentives, Tragedy of the Commons |
+| 你說 | Claude 會做什麼 |
+|------|----------------|
+| *「A 公司開年薪 200 萬但要 relocate，B 公司 150 萬但能遠端，怎麼選？」* | 用可逆性、機會成本、10/10/10 法則交叉分析 |
+| *「我們的客服工單量每季都翻倍，加人卻沒改善」* | 用系統基模（轉嫁負擔 + 成長極限）診斷根因 |
+| *「越南半導體廠用水市場，我們該第一個進去嗎？」* | 用先行者優勢、網路效應、肥尾風險三角驗證 |
+| *「教我什麼是二階思考，用產品定價當例子」* | 教學模式：概念 → 實際範例 → 常見陷阱 → 練習題 |
+| *「用 Pre-Mortem 分析我們 Q3 的產品上線計畫」* | 套用事前驗屍法：「已經失敗了，為什麼？」風險清單 |
+| *「團隊要決定技術棧，五個人五種意見，怎麼收斂？」* | 引導模式：釐清可逆性，再用加權決策矩陣 + 六頂思考帽 |
 
-A dedicated [`combinations.md`](references/combinations.md) reference covers cross-domain pairing strategies with 5 detailed scenario walkthroughs.
+支援中英文雙語觸發。
 
----
+### 回應模式
 
-## How It Works
+| 模式 | 觸發條件 | 你會得到什麼 |
+|------|---------|------------|
+| **引導模式** | 問題模糊或複雜 | 2-3 個診斷問題 → 模型推薦 → 結構化分析 |
+| **直接模式** | 問題清楚或指定特定模型 | 立即套用 2-3 個模型，交叉驗證 |
+| **教學模式** | 想學習特定模型 | 一句話定義 → 具體範例 → 常見陷阱 → 練習題 |
 
-Progressive disclosure architecture — Claude loads only what it needs:
-
-| Stage | What loads | Context cost |
-|-------|-----------|-------------|
-| Standby | Skill name + trigger description | ~100 words |
-| Activation | `SKILL.md` core workflow | ~800 words |
-| Analysis | 1-2 domain reference files | ~3,000 words each |
-| Synthesis | `combinations.md` (on demand) | ~2,000 words |
+你不需要知道該用哪個模型 — 描述你的問題，Claude 會自動選擇。
 
 ---
 
-## Repository Structure
+## 十大知識領域
+
+每個領域是獨立的參考檔案，按需載入。
+
+| 領域 | 模型數 | 代表模型 |
+|------|--------|---------|
+| **決策** (Decisions) | 25 | 反向思考、二階效應、事前驗屍、六頂思考帽、WRAP 框架 |
+| **系統** (Systems) | 24 | 存量與流量、回饋迴路、槓桿點、成長極限、路徑依賴 |
+| **統計** (Statistics) | 25 | 貝氏定理、基本比率、回歸均值、倖存者偏差、辛普森悖論 |
+| **策略** (Strategy) | 26 | 納許均衡、囚徒困境、BATNA、護城河、藍海策略 |
+| **心理** (Psychology) | 27 | 確認偏誤、損失趨避、鄧寧-克魯格、從眾效應、框架效應 |
+| **網路** (Networks) | 25 | 網路效應、梅特卡夫定律、弱連結、引爆點、雙邊市場 |
+| **演算法** (Algorithms) | 25 | 探索/利用、最佳停止、模擬退火、貪心法、快取策略 |
+| **風險** (Risk) | 25 | 肥尾分佈、反脆弱、安全邊際、槓鈴策略、黑天鵝 |
+| **學習** (Learning) | 25 | 間隔重複、刻意練習、費曼技巧、組塊化、近側發展區 |
+| **經濟** (Economics) | 26 | 機會成本、供需、比較優勢、激勵機制、公地悲劇 |
+
+另有專門的 [`combinations.md`](references/combinations.md) 參考檔，收錄跨領域組合策略與 5 個詳細情境演練。
+
+---
+
+## 運作原理
+
+漸進式揭露架構 — Claude 只載入需要的內容：
+
+| 階段 | 載入內容 | 上下文成本 |
+|------|---------|-----------|
+| 待機 | 技能名稱 + 觸發描述 | ~100 詞 |
+| 啟動 | `SKILL.md` 核心工作流 | ~800 詞 |
+| 分析 | 1-2 個領域參考檔 | 每檔 ~3,000 詞 |
+| 綜合 | `combinations.md`（按需） | ~2,000 詞 |
+
+---
+
+## 倉庫結構
 
 ```
 model-thinking-skills/
-├── SKILL.md                           # Skill entry point (workflow + templates + routing)
-├── claude-project-instructions.md     # Standalone instructions for Claude.ai Projects
+├── SKILL.md                           # 技能入口（工作流 + 模板 + 路由表）
+├── claude-project-instructions.md     # Claude.ai Projects 專用獨立指令
 ├── references/
-│   ├── decisions.md                   # Decision models (25)
-│   ├── systems.md                     # Systems models (24)
-│   ├── statistics.md                  # Statistics models (25)
-│   ├── strategy.md                    # Strategy models (26)
-│   ├── psychology.md                  # Psychology models (27)
-│   ├── networks.md                    # Network models (25)
-│   ├── algorithms.md                  # Algorithm models (25)
-│   ├── risk.md                        # Risk models (25)
-│   ├── learning.md                    # Learning models (25)
-│   ├── economics.md                   # Economics models (26)
-│   └── combinations.md               # Cross-domain combination strategies (5 scenarios)
+│   ├── decisions.md                   # 決策模型（25 個）
+│   ├── systems.md                     # 系統模型（24 個）
+│   ├── statistics.md                  # 統計模型（25 個）
+│   ├── strategy.md                    # 策略模型（26 個）
+│   ├── psychology.md                  # 心理模型（27 個）
+│   ├── networks.md                    # 網路模型（25 個）
+│   ├── algorithms.md                  # 演算法模型（25 個）
+│   ├── risk.md                        # 風險模型（25 個）
+│   ├── learning.md                    # 學習模型（25 個）
+│   ├── economics.md                   # 經濟模型（26 個）
+│   └── combinations.md               # 跨領域組合策略（5 個情境範例）
 └── .claude/
-    ├── CLAUDE.md                      # Project-level instructions for Claude Code
-    ├── settings.json                  # SessionStart hook registration
+    ├── CLAUDE.md                      # Claude Code 專案層級說明
+    ├── settings.json                  # SessionStart hook 註冊
     └── hooks/
-        └── session-start.sh           # Validates skill files on Claude Code web sessions
+        └── session-start.sh           # Claude Code Web 啟動時驗證參考檔案
 ```
 
 ---
 
-## Compatible Platforms
+## 相容平台
 
-| Platform | Setup |
-|----------|-------|
+| 平台 | 設定方式 |
+|------|---------|
 | Claude Code CLI | `npx skills add kcchien/model-thinking` |
-| Claude Code Web | Same as CLI; includes a SessionStart hook that verifies reference files |
-| Claude.ai Projects (Web / App) | Upload reference files + paste [`claude-project-instructions.md`](claude-project-instructions.md) |
-| Other agents | Any agent that can read `SKILL.md` as instructions |
+| Claude Code Web | 同 CLI；含 SessionStart hook，啟動時自動驗證參考檔案 |
+| Claude.ai Projects（Web / App） | 上傳參考檔案 + 貼上 [`claude-project-instructions.md`](claude-project-instructions.md) |
+| 其他 Agent | 任何能讀取 `SKILL.md` 作為指令的 AI Agent |
 
 ---
 
-## Requirements
+## 前置條件
 
-- A Claude-powered AI assistant (Claude Code or Claude.ai)
-- **Zero additional dependencies** — no Python, no API keys, no packages
+- Claude 驅動的 AI 助手（Claude Code 或 Claude.ai）
+- **零額外依賴** — 不需要 Python、不需要 API key、不需要安裝任何套件
 
-## License
+## 授權
 
 [MIT](LICENSE)
 
-## Credits
+## 致謝
 
-Original skill created by [kcchien/model-thinking](https://github.com/kcchien/model-thinking).
+原始技能由 [kcchien/model-thinking](https://github.com/kcchien/model-thinking) 建立。
